@@ -250,10 +250,9 @@
       { id: "DOC-01", source: "local-rag-cosmos.md", x: 0.78, y: 0.28, tags: "rag langchain ollama qwen3 embeddings 1024 cosmos db azure vector search docker emulator offline private", text: "Local RAG Chatbot pairs LangChain, Ollama, and Qwen3 with 1024-d local embeddings stored in Azure Cosmos DB Vector Search via Docker Cosmos Emulator." },
       { id: "DOC-02", source: "tone-dynastep.md", x: 0.22, y: 0.30, tags: "csharp c# mainframe zos z/os ispf steplib dataset dynastep switching environment tone", text: "C# dataset management for Tone's DYNA-STEP enables dynamic STEPLIB allocation and live multi-version switching on z/OS without logging off." },
       { id: "DOC-03", source: "the-listener.md", x: 0.32, y: 0.76, tags: "doppler aircraft audio spectrogram adsb flight terrain geolocation cpa flyover python", text: "the-listener scans 0.5 Hz spectrograms for aircraft Doppler curves and matches multi-flyover timing against historical 3D ADS-B tracks." },
-      { id: "DOC-04", source: "qwen-lora.md", x: 0.74, y: 0.74, tags: "lora pytorch rtx 6000 11k steps qwen image edit i2i dataset selenium docker deduplication caption", text: "Qwen-Image-Edit I2I LoRA trained for 11k steps on a remote RTX 6000 GPU with automated dataset deduplication, resolution floors, and caption QA." },
-      { id: "DOC-05", source: "tone-mcp.md", x: 0.52, y: 0.44, tags: "mcp go cli sugarcrm local llm secure server api crm assistant tone", text: "Built an internal MCP server backed by local LLMs and a Go CLI authenticating with SugarCRM APIs for secure CRM workflows." },
-      { id: "DOC-06", source: "siemens-rag.md", x: 0.58, y: 0.20, tags: "siemens pdf chunking metadata vector indexing top-k retrieval documentation bot", text: "Converted Siemens website documentation and PDFs into chunked metadata-rich corpora powering a grounded top-k documentation Q&A assistant." },
-      { id: "DOC-07", source: "codex-wrapper.md", x: 0.48, y: 0.80, tags: "rust openai anthropic wrapper codex cli streaming sse chat completions messages", text: "codex-openai-wrapper is a Rust HTTP server exposing OpenAI and Anthropic SDK endpoints over Codex CLI with SSE streaming and output schemas." },
+      { id: "DOC-04", source: "tone-mcp.md", x: 0.52, y: 0.44, tags: "mcp go cli sugarcrm local llm secure server api crm assistant tone", text: "Built an internal MCP server backed by local LLMs and a Go CLI authenticating with SugarCRM APIs for secure CRM workflows." },
+      { id: "DOC-05", source: "siemens-rag.md", x: 0.58, y: 0.20, tags: "siemens pdf chunking metadata vector indexing top-k retrieval documentation bot", text: "Converted Siemens website documentation and PDFs into chunked metadata-rich corpora powering a grounded top-k documentation Q&A assistant." },
+      { id: "DOC-06", source: "codex-wrapper.md", x: 0.48, y: 0.80, tags: "rust openai anthropic wrapper codex cli streaming sse chat completions messages", text: "codex-openai-wrapper is a Rust HTTP server exposing OpenAI and Anthropic SDK endpoints over Codex CLI with SSE streaming and output schemas." },
     ];
 
     const tok = (s) => (s || "").toLowerCase().replace(/[^a-z0-9+#/-]+/g, " ").split(/\s+/).filter((w) => w.length > 1);
@@ -454,76 +453,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. DiscordCloud File Chunker
-  // ------------------------------------------------------------------------
-  function initDiscordCloud() {
-    const fileSel = document.getElementById("dc-file-select");
-    const limitSel = document.getElementById("dc-limit-select");
-    const lane = document.getElementById("dc-chunk-lane");
-    const log = document.getElementById("dc-sqlite-log");
-    const splitBtn = document.getElementById("dc-split-btn");
-    const reBtn = document.getElementById("dc-reassemble-btn");
-    if (!fileSel || !lane) return;
-
-    const FILES = {
-      weights: { name: "qwen_i2i_step11000.safetensors", mb: 54.4 },
-      zos: { name: "zos_unit_test_bundle.tar.gz", mb: 28.6 },
-      audio: { name: "flyover_recording.flac", mb: 41.2 },
-    };
-    let chunks = [];
-
-    const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, "0"); };
-
-    function render() {
-      const f = FILES[fileSel.value];
-      const lim = Number(limitSel.value);
-      const n = Math.ceil(f.mb / lim);
-      chunks = Array.from({ length: n }, (_, i) => ({
-        i,
-        mb: i === n - 1 ? +(f.mb - lim * i).toFixed(1) : lim,
-        sha: hash(`${f.name}:${i}:${lim}`),
-        msg: `12948${100 + i * 73}92${i}`,
-      }));
-      lane.innerHTML = chunks.map((c) => `<div class="chunk-block"><strong>part_${String(c.i + 1).padStart(2, "0")}.bin</strong><span>${c.mb} MB · #${c.sha}</span></div>`).join("");
-      log.innerHTML = `<span class="log-dim">-- Ready to split ${f.name} (${f.mb} MB) into ${n} chunks (≤ ${lim} MB each)</span>`;
-    }
-
-    fileSel.addEventListener("change", render);
-    limitSel.addEventListener("change", render);
-    splitBtn.addEventListener("click", () => {
-      const f = FILES[fileSel.value];
-      render();
-      const blocks = Array.from(lane.querySelectorAll(".chunk-block"));
-      log.innerHTML = `<span class="log-info">[Node.js]</span> Splitting ${f.name}...\n`;
-      blocks.forEach((b, idx) =>
-        setTimeout(() => {
-          b.classList.add("is-sent");
-          const c = chunks[idx];
-          log.innerHTML += `<span class="log-accent">POST</span> Discord REST -> 200 OK (part_${String(idx + 1).padStart(2, "0")}, ${c.mb}MB, msg=${c.msg})\n`;
-          log.scrollTop = log.scrollHeight;
-        }, 120 * (idx + 1))
-      );
-    });
-    reBtn.addEventListener("click", () => {
-      const f = FILES[fileSel.value];
-      const blocks = Array.from(lane.querySelectorAll(".chunk-block"));
-      log.innerHTML += `\n<span class="log-info">[SvelteKit]</span> Fetching ${chunks.length} chunks from SQLite manifest...\n`;
-      blocks.forEach((b, idx) =>
-        setTimeout(() => {
-          b.classList.remove("is-sent");
-          b.classList.add("is-verified");
-          if (idx === blocks.length - 1) {
-            log.innerHTML += `<span class="log-ok">✓ SHA-256 verified:</span> Reassembled ${f.name} (${f.mb} MB).\n`;
-            log.scrollTop = log.scrollHeight;
-          }
-        }, 100 * (idx + 1))
-      );
-    });
-    render();
-  }
-
-  // ------------------------------------------------------------------------
-  // 5. codex-openai-wrapper Rust Bridge
+  // 4. codex-openai-wrapper Rust Bridge
   // ------------------------------------------------------------------------
   function initCodexWrapper() {
     const ep = document.getElementById("cx-endpoint");
@@ -566,46 +496,8 @@
     send();
   }
 
-  // ------------------------------------------------------------------------
-  // 6. Qwen-Image-Edit I2I LoRA 11k-step Loss Curve
-  // ------------------------------------------------------------------------
-  function initLora() {
-    const svg = document.getElementById("lora-loss-svg");
-    const slider = document.getElementById("lora-step-slider");
-    const stepOut = document.getElementById("lora-step-val");
-    const lossOut = document.getElementById("lora-loss-val");
-    const lrOut = document.getElementById("lora-lr-val");
-    if (!svg || !slider) return;
-
-    const pts = Array.from({ length: 56 }, (_, i) => {
-      const step = i * 200;
-      const loss = Math.max(0.058, 0.44 * Math.exp(-step / 3400) + 0.068 + Math.sin(i * 1.9) * 0.014 * Math.exp(-step / 6000));
-      return { step, loss };
-    });
-
-    function draw() {
-      const target = Number(slider.value);
-      const w = 640, h = 150;
-      const mx = (s) => 16 + (s / 11000) * (w - 32);
-      const my = (l) => h - 18 - ((l - 0.04) / 0.5) * (h - 32);
-      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${mx(p.step).toFixed(1)},${my(p.loss).toFixed(1)}`).join(" ");
-      const cur = pts.reduce((b, p) => (Math.abs(p.step - target) < Math.abs(b.step - target) ? p : b), pts[0]);
-      const lr = (1e-4 * 0.5 * (1 + Math.cos((Math.PI * cur.step) / 11000))).toExponential(1);
-
-      stepOut.textContent = `${cur.step.toLocaleString()} / 11,000`;
-      lossOut.textContent = cur.loss.toFixed(4);
-      lrOut.textContent = lr;
-      svg.innerHTML = `<line x1="16" y1="${h - 18}" x2="${w - 16}" y2="${h - 18}" stroke="rgba(255,255,255,0.16)"/><line x1="${mx(cur.step)}" y1="12" x2="${mx(cur.step)}" y2="${h - 18}" stroke="#ff7b61" stroke-dasharray="3 3"/><path d="${d}" fill="none" stroke="#79c0ff" stroke-width="2.2"/><circle cx="${mx(cur.step)}" cy="${my(cur.loss)}" r="5" fill="#ff7b61"/>`;
-    }
-
-    slider.addEventListener("input", draw);
-    draw();
-  }
-
   initListener();
   initRag();
   initNetworth();
-  initDiscordCloud();
   initCodexWrapper();
-  initLora();
 })();

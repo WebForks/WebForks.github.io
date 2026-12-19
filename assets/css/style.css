@@ -962,42 +962,7 @@ hr {
   color: var(--meta);
 }
 
-/* Chunker & Terminal */
-.chunk-lane {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.chunk-block {
-  padding: 7px 9px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface-card);
-  font-family: ui-monospace, monospace;
-  font-size: 11.5px;
-}
-
-.chunk-block.is-sent {
-  border-color: var(--link);
-  background: var(--chunk-sent-bg);
-}
-
-.chunk-block.is-verified {
-  border-color: var(--chunk-ok-border);
-  background: var(--chunk-ok-bg);
-}
-
-.chunk-block strong,
-.chunk-block span {
-  display: block;
-}
-
-.chunk-block span {
-  color: var(--meta);
-}
-
+/* Terminal */
 .demo-terminal {
   margin: 0;
   padding: 12px 14px;
@@ -1018,13 +983,6 @@ hr {
 .log-accent { color: #ff8e79; }
 .log-info { color: #79c0ff; }
 .log-dim { color: #8b949e; }
-
-.lora-svg-box {
-  padding: 10px;
-  border-radius: 4px;
-  background: #0d1117;
-  margin-bottom: 10px;
-}
 
 /* Footer (clean 2-column layout) */
 .site-footer {
