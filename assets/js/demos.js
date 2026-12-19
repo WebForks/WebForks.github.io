@@ -233,127 +233,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Local RAG Chatbot: Cosine Vector Space + Citations
-  // ------------------------------------------------------------------------
-  function initRag() {
-    const canvas = document.getElementById("rag-vector-canvas");
-    const input = document.getElementById("rag-query");
-    const runBtn = document.getElementById("rag-run-btn");
-    const topKInput = document.getElementById("rag-topk");
-    const topKVal = document.getElementById("rag-topk-val");
-    const chunksEl = document.getElementById("rag-chunks");
-    const answerEl = document.getElementById("rag-answer");
-    const presets = Array.from(document.querySelectorAll("[data-rag-preset]"));
-    if (!canvas || !input) return;
-
-    const CORPUS = [
-      { id: "DOC-01", source: "local-rag-cosmos.md", x: 0.78, y: 0.28, tags: "rag langchain ollama qwen3 embeddings 1024 cosmos db azure vector search docker emulator offline private", text: "Local RAG Chatbot pairs LangChain, Ollama, and Qwen3 with 1024-d local embeddings stored in Azure Cosmos DB Vector Search via Docker Cosmos Emulator." },
-      { id: "DOC-02", source: "tone-dynastep.md", x: 0.22, y: 0.30, tags: "csharp c# mainframe zos z/os ispf steplib dataset dynastep switching environment tone", text: "C# dataset management for Tone's DYNA-STEP enables dynamic STEPLIB allocation and live multi-version switching on z/OS without logging off." },
-      { id: "DOC-03", source: "the-listener.md", x: 0.32, y: 0.76, tags: "doppler aircraft audio spectrogram adsb flight terrain geolocation cpa flyover python", text: "the-listener scans 0.5 Hz spectrograms for aircraft Doppler curves and matches multi-flyover timing against historical 3D ADS-B tracks." },
-      { id: "DOC-04", source: "tone-mcp.md", x: 0.52, y: 0.44, tags: "mcp go cli sugarcrm local llm secure server api crm assistant tone", text: "Built an internal MCP server backed by local LLMs and a Go CLI authenticating with SugarCRM APIs for secure CRM workflows." },
-      { id: "DOC-05", source: "siemens-rag.md", x: 0.58, y: 0.20, tags: "siemens pdf chunking metadata vector indexing top-k retrieval documentation bot", text: "Converted Siemens website documentation and PDFs into chunked metadata-rich corpora powering a grounded top-k documentation Q&A assistant." },
-      { id: "DOC-06", source: "codex-wrapper.md", x: 0.48, y: 0.80, tags: "rust openai anthropic wrapper codex cli streaming sse chat completions messages", text: "codex-openai-wrapper is a Rust HTTP server exposing OpenAI and Anthropic SDK endpoints over Codex CLI with SSE streaming and output schemas." },
-    ];
-
-    const tok = (s) => (s || "").toLowerCase().replace(/[^a-z0-9+#/-]+/g, " ").split(/\s+/).filter((w) => w.length > 1);
-
-    function run() {
-      const q = input.value.trim() || "How does Local RAG use Cosmos DB and Ollama?";
-      const k = Number(topKInput.value);
-      topKVal.textContent = String(k);
-      const qSet = new Set(tok(q));
-
-      const scored = CORPUS.map((doc) => {
-        let hits = 0;
-        tok(`${doc.tags} ${doc.text}`).forEach((t) => {
-          if (qSet.has(t)) hits += 2.2;
-          else for (const qw of qSet) if (qw.length >= 3 && (t.includes(qw) || qw.includes(t))) { hits += 0.85; break; }
-        });
-        const score = Math.min(0.97, 0.22 + (hits / Math.sqrt(Math.max(1, qSet.size) * 14)) * 0.62);
-        return { ...doc, score };
-      }).sort((a, b) => b.score - a.score);
-
-      const top = scored.slice(0, k);
-
-      // Draw 2D vector space
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const r = canvas.getBoundingClientRect();
-      if (r.width && r.height) {
-        canvas.width = Math.floor(r.width * dpr);
-        canvas.height = Math.floor(r.height * dpr);
-        const ctx = canvas.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const w = r.width, h = r.height;
-        ctx.fillStyle = "#0d1117";
-        ctx.fillRect(0, 0, w, h);
-
-        let qx = 0, qy = 0, ws = 0;
-        top.forEach((d, i) => { const wt = d.score * d.score * (i === 0 ? 1.8 : 0.8); qx += d.x * wt; qy += d.y * wt; ws += wt; });
-        const qPx = Math.max(30, Math.min(w - 30, (ws ? qx / ws : 0.5) * w));
-        const qPy = Math.max(24, Math.min(h - 24, (ws ? qy / ws : 0.5) * h));
-
-        top.forEach((d, i) => {
-          ctx.beginPath();
-          ctx.moveTo(qPx, qPy);
-          ctx.lineTo(d.x * w, d.y * h);
-          ctx.strokeStyle = i === 0 ? "#ff7b61" : "rgba(121,192,255,0.6)";
-          ctx.lineWidth = i === 0 ? 2 : 1.2;
-          ctx.stroke();
-        });
-
-        const topIds = new Set(top.map((d) => d.id));
-        scored.forEach((d) => {
-          const isTop = topIds.has(d.id);
-          ctx.beginPath();
-          ctx.arc(d.x * w, d.y * h, isTop ? 5.5 : 3.5, 0, Math.PI * 2);
-          ctx.fillStyle = isTop ? "#79c0ff" : "#484f58";
-          ctx.fill();
-          ctx.fillStyle = isTop ? "#f0f6fc" : "#8b949e";
-          ctx.font = "10px ui-monospace, monospace";
-          ctx.fillText(d.id, d.x * w + 8, d.y * h + 3);
-        });
-
-        ctx.beginPath();
-        ctx.arc(qPx, qPy, 6.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ff7b61";
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 10px ui-monospace, monospace";
-        ctx.fillText("QUERY", Math.min(w - 46, qPx + 9), Math.max(15, qPy - 6));
-      }
-
-      chunksEl.innerHTML = top
-        .map(
-          (d, i) => `
-          <div class="rag-chunk ${i === 0 ? "is-top" : ""}">
-            <div class="rag-chunk-head"><span>[${i + 1}] ${d.id} · ${d.source}</span><span>cosine ${d.score.toFixed(3)}</span></div>
-            <p>${d.text}</p>
-          </div>`
-        )
-        .join("");
-
-      answerEl.innerHTML = `<strong>Grounded Answer (Qwen3 / Ollama):</strong> ${top[0].text} <span class="cite-tag">[1]</span>${
-        top[1] && top[1].score > 0.34 ? ` ${top[1].text} <span class="cite-tag">[2]</span>` : ""
-      }`;
-    }
-
-    runBtn.addEventListener("click", run);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
-    topKInput.addEventListener("input", run);
-    presets.forEach((b) =>
-      b.addEventListener("click", () => {
-        presets.forEach((x) => x.classList.remove("is-active"));
-        b.classList.add("is-active");
-        input.value = b.getAttribute("data-rag-preset");
-        run();
-      })
-    );
-    window.addEventListener("resize", run);
-    run();
-  }
-
-  // ------------------------------------------------------------------------
-  // 3. networth-widget: Android Widget + Scrubbable Chart
+  // 2. networth-widget: Android Widget + Scrubbable Chart
   // ------------------------------------------------------------------------
   function initNetworth() {
     const widget = document.getElementById("nw-widget");
@@ -453,7 +333,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. codex-openai-wrapper Rust Bridge
+  // 3. codex-openai-wrapper Rust Bridge
   // ------------------------------------------------------------------------
   function initCodexWrapper() {
     const ep = document.getElementById("cx-endpoint");
@@ -497,7 +377,6 @@
   }
 
   initListener();
-  initRag();
   initNetworth();
   initCodexWrapper();
 })();

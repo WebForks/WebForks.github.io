@@ -26,13 +26,6 @@
   --nsfw-bg: #fdf2f2;
   --nsfw-border: #f2c6c6;
   --nsfw-text: #b42318;
-  --rag-bg: #f5f9ff;
-  --rag-border: #d8e5f7;
-  --cite-bg: #dceafd;
-  --cite-text: #1756a9;
-  --chunk-sent-bg: #eff6ff;
-  --chunk-ok-bg: #ecfaf3;
-  --chunk-ok-border: #1f8a5b;
 }
 
 [data-theme="dark"] {
@@ -58,13 +51,6 @@
   --nsfw-bg: #2c1717;
   --nsfw-border: #5a2a2a;
   --nsfw-text: #ff8b80;
-  --rag-bg: #142030;
-  --rag-border: #263f61;
-  --cite-bg: #1e3552;
-  --cite-text: #93c5ff;
-  --chunk-sent-bg: #152538;
-  --chunk-ok-bg: #13281f;
-  --chunk-ok-border: #2ea06b;
 }
 
 body, h1, h2, h3, h4, h5, h6, p, blockquote, pre, hr, dl, dd, ol, ul, figure {
@@ -732,59 +718,6 @@ hr {
   background: #1f64bf;
   border-color: #1f64bf;
   color: #fff;
-}
-
-/* RAG chunks & answer */
-.rag-answer {
-  padding: 12px 14px;
-  border: 1px solid var(--rag-border);
-  border-radius: 4px;
-  background: var(--rag-bg);
-  color: var(--text);
-  font-size: 14px;
-  margin: 12px 0;
-}
-
-.cite-tag {
-  display: inline-block;
-  padding: 0 4px;
-  border-radius: 3px;
-  background: var(--cite-bg);
-  color: var(--cite-text);
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.rag-chunks {
-  display: grid;
-  gap: 8px;
-}
-
-.rag-chunk {
-  padding: 9px 11px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--meta);
-  border-radius: 3px;
-  background: var(--surface-card);
-  font-size: 13.5px;
-}
-
-.rag-chunk.is-top {
-  border-left-color: var(--link);
-}
-
-.rag-chunk-head {
-  display: flex;
-  justify-content: space-between;
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--meta);
-  margin-bottom: 3px;
-}
-
-.rag-chunk p {
-  margin: 0;
 }
 
 /* Networth Android Widget */
