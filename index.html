@@ -3,181 +3,258 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Ethan Liu | Portfolio Gateway</title>
-  <meta name="description"
-    content="Choose between Ethan Liu's software engineering portfolio and data science portfolio.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ethan liu</title>
+  <meta name="description" content="Projects, interactive demos, and engineering notes by Ethan Liu.">
   <meta name="author" content="Ethan Liu">
-  <meta name="robots" content="index, follow">
 
-  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="ethan liu">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ethan Liu | Portfolio Gateway">
-  <meta property="og:description"
-    content="Choose between Ethan Liu's software engineering portfolio and data science portfolio.">
   <meta property="og:url" content="https://ethanliu.dev/">
-  <meta property="og:site_name" content="Ethan Liu">
-  <meta property="og:image" content="https://ethanliu.dev/examples/preview.JPG">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ethan Liu | Portfolio Gateway">
-  <meta name="twitter:description"
-    content="Choose between Ethan Liu's software engineering portfolio and data science portfolio.">
-  <meta name="twitter:image" content="https://ethanliu.dev/examples/preview.JPG">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap"
-    rel="stylesheet">
+  <meta property="og:image" content="https://ethanliu.dev/assets/img/passport-new.jpg">
 
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-icon-180x180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon/favicon-16x16.png">
-  <link rel="manifest" href="assets/img/favicon/manifest.json">
-  <meta name="theme-color" content="#0a0f14">
-
+  <script>(function(){try{var t=localStorage.getItem("ethanliu-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
-  <div class="site-bg" aria-hidden="true"></div>
-
-  <header class="nav-bar" data-nav>
-    <div class="top-bar section-shell">
-      <a class="name-header" href="./" aria-label="Navigate to ethanliu.dev">Ethan Liu</a>
-      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="nav-header" data-menu>
-        <a href="software-engineering/">Software Engineering</a>
-        <a href="data-science/">Data Science</a>
-        <a href="mailto:eliuusa@gmail.com">Contact</a>
+  <header class="site-header" role="banner">
+    <div class="wrapper header-inner">
+      <a class="site-title" rel="author" href="./">
+        <img class="site-avatar" src="assets/img/passport-new.jpg" alt="ethan liu" width="38" height="38">
+        <span>ethan liu</span>
+      </a>
+      <nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger">
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18" height="15" aria-hidden="true">
+              <path fill="#424242" d="M18,1.5c0,0.8-0.7,1.5-1.5,1.5h-15C0.7,3,0,2.3,0,1.5S0.7,0,1.5,0h15C17.3,0,18,0.7,18,1.5z"/>
+              <path fill="#424242" d="M18,7.5C18,8.3,17.3,9,16.5,9h-15C0.7,9,0,8.3,0,7.5S0.7,6,1.5,6h15C17.3,6,18,6.7,18,7.5z"/>
+              <path fill="#424242" d="M18,13.5c0,0.8-0.7,1.5-1.5,1.5h-15C0.7,15,0,14.3,0,13.5S0.7,12,1.5,12h15C17.3,12,18,12.7,18,13.5z"/>
+            </svg>
+          </span>
+        </label>
+        <div class="trigger">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <a class="page-link" href="about/">about</a>
+          <a class="page-link" href="software-engineering/">software</a>
+          <a class="page-link" href="data-science/">data science</a>
+          <label class="nsfw-switch" title="Switch between SFW and NSFW projects">
+            <input type="checkbox" role="switch" data-nsfw-toggle aria-label="Show NSFW projects">
+            <span class="switch-label switch-label-sfw">sfw</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label switch-label-nsfw">nsfw</span>
+          </label>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section id="home" class="hero gateway-hero">
-      <div class="section-shell gateway-layout">
-        <div class="gateway-copy reveal reveal-left">
-          <div class="portrait-frame gateway-portrait">
-            <img src="assets/img/passport-new.jpg" alt="Portrait of Ethan Liu">
-          </div>
-          <p class="eyebrow">// About Me</p>
-          <h1>Hello,</h1>
-          <h2>I'm Ethan Liu</h2>
-          <p class="hero-subtitle">
-            I build practical software and AI systems with an emphasis on reliability, usability, and real-world
-            value.
-          </p>
-          <p class="hero-detail">
-            My background spans backend engineering, developer tooling, full-stack applications, retrieval systems,
-            and production-minded machine learning workflows.
-          </p>
-          <div class="social-links">
-            <a href="https://www.linkedin.com/in/ethan-liu-/" target="_blank" rel="noreferrer"
-              aria-label="Visit Ethan Liu on LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.4a1.56 1.56 0 0 1 0 3.1Zm1.3 2.16H5.64V19h2.6v-8.34Zm4.14 0H9.8V19h2.58v-4.39c0-2.45 3.17-2.65 3.17 0V19h2.6v-5.28c0-4.11-4.7-3.96-5.77-1.94v-1.12Z" />
-              </svg>
-            </a>
-            <a href="https://github.com/WebForks/" target="_blank" rel="noreferrer"
-              aria-label="Visit Ethan Liu on GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 .7a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.7-2.7-.3-5.6-1.4-5.6-6.1 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.6 11.6 0 0 1 6.2 0c2.4-1.5 3.4-1.2 3.4-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.8-5.6 6.1.4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .7Z" />
-              </svg>
-            </a>
-            <a href="mailto:eliuusa@gmail.com" aria-label="Send Ethan Liu an email">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13Zm2.1.5L12 11.1 18.9 6H5.1Zm13.4 1.3-5.7 4.2a1.4 1.4 0 0 1-1.6 0L5.5 7.3v11.2c0 .3.2.5.5.5h12c.3 0 .5-.2.5-.5V7.3Z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="gateway-options reveal reveal-right">
-          <article class="gateway-card panel">
-            <p class="section-kicker">Track One</p>
-            <h3>Software Engineering</h3>
-            <p>
-              Browser-based tooling, backend systems, integration work, mainframe-adjacent engineering, C#, Python,
-              Java, and full-stack application delivery.
-            </p>
-            <div class="gateway-stack">
-              <span>Python</span>
-              <span>C#</span>
-              <span>C++</span>
-              <span>Java</span>
-              <span>Node.js</span>
-              <span>z/OS</span>
-            </div>
-            <div class="gateway-actions">
-              <a class="button-primary" href="software-engineering/">Open Portfolio</a>
-              <a class="button-secondary" href="assets/files/SoftwareEngineering_EthanLiu_Resume.pdf" target="_blank"
-                rel="noreferrer">View Resume</a>
-            </div>
-          </article>
-
-          <article class="gateway-card panel">
-            <p class="section-kicker">Track Two</p>
-            <h3>Data Science</h3>
-            <p>
-              Retrieval pipelines, embeddings, local LLM workflows, AI tooling, LoRA training, vector search, and
-              production-minded applied ML systems.
-            </p>
-            <div class="gateway-stack">
-              <span>RAG</span>
-              <span>LoRA</span>
-              <span>Qdrant</span>
-              <span>LangChain</span>
-              <span>Ollama</span>
-              <span>Cosmos DB</span>
-            </div>
-            <div class="gateway-actions">
-              <a class="button-primary" href="data-science/">Open Portfolio</a>
-              <a class="button-secondary" href="assets/files/DataScience_EthanLiu_Resume.pdf" target="_blank"
-                rel="noreferrer">View Resume</a>
-            </div>
-          </article>
-        </div>
+  <main class="page-content" aria-label="Content">
+    <div class="wrapper">
+      <div class="intro-note">
+        <p>
+          Software engineer at Tone Software &amp; M.S. Data Science student at UPenn. Below are projects I've built —
+          several include interactive demos you can try in the browser.
+          See <a href="about/">about</a> for experience and resumes.
+        </p>
       </div>
-    </section>
+
+      <ul class="post-list" id="project-list">
+        <li>
+          <span class="post-meta">Nov 2026</span>
+          <span class="demo-badge">interactive demo</span>
+          <h3>
+            <a class="post-link" href="projects/the-listener/">
+              the-listener: finding where audio was recorded from aircraft Doppler curves
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Experimental Python pipeline that extracts faint propeller flyover curves from 0.5 Hz spectrograms and ranks candidate locations against historical 3D ADS-B tracks.
+          </p>
+        </li>
+
+        <li>
+          <span class="post-meta">Nov 2026</span>
+          <span class="demo-badge">interactive demo</span>
+          <h3>
+            <a class="post-link" href="projects/networth-widget/">
+              networth-widget: serverless Plaid net worth app &amp; Android widget
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Personal Kotlin app and home-screen widget aggregating bank, brokerage, IRA, and 401(k) balances directly from Plaid with Android Keystore encryption.
+          </p>
+        </li>
+
+        <li>
+          <span class="post-meta">Jun 2026</span>
+          <span class="demo-badge">interactive demo</span>
+          <h3>
+            <a class="post-link" href="projects/codex-openai-wrapper/">
+              codex-openai-wrapper: OpenAI &amp; Anthropic API bridge over Codex CLI in Rust
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Rust HTTP server exposing /v1/chat/completions and /v1/messages with SSE streaming, image blocks, session continuity, and schema enforcement.
+          </p>
+        </li>
+
+        <li>
+          <span class="post-meta">Dec 2025</span>
+          <h3>
+            <a class="post-link" href="https://github.com/WebForks/comfyui-remote" target="_blank" rel="noreferrer">
+              ComfyUI Remote: password-gated Next.js UI for a desktop GPU host
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Remote control surface built with Next.js, shadcn/ui, and Docker Compose to import workflow JSONs, run prompts with inline image I/O, and browse output history.
+          </p>
+        </li>
+
+        <li>
+          <span class="post-meta">2025</span>
+          <span class="demo-badge">interactive demo</span>
+          <h3>
+            <a class="post-link" href="projects/local-rag/">
+              Local RAG Chatbot with LangChain, Ollama, Qwen3 &amp; Cosmos DB
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Offline-capable Retrieval-Augmented Generation workbench using 1024-d local embeddings, top-k vector search, and Docker Cosmos DB Emulator.
+          </p>
+        </li>
+
+        <li>
+          <span class="post-meta">2025</span>
+          <span class="demo-badge">interactive demo</span>
+          <h3>
+            <a class="post-link" href="projects/qwen-lora/">
+              Qwen-Image-Edit I2I LoRA: 11k-step fine-tuning pipeline on RTX 6000
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Automated dataset collection, duplicate &amp; caption QA gates, and reproducible PyTorch LoRA training over 11,000 steps.
+          </p>
+        </li>
+
+        <li>
+          <span class="post-meta">2025</span>
+          <h3>
+            <a class="post-link" href="https://github.com/WebForks/juicenet-webui" target="_blank" rel="noreferrer">
+              Image Scraper &amp; Juicenet Web UI
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Multi-threaded async Python network media extractor in Docker Compose and a Next.js queue runner wrapping CLI upload workflows.
+          </p>
+        </li>
+
+        <li>
+          <span class="post-meta">2024</span>
+          <span class="demo-badge">interactive demo</span>
+          <h3>
+            <a class="post-link" href="projects/discordcloud/">
+              DiscordCloud: file-chunking cloud storage backed by Discord
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Full-stack SvelteKit, Node.js, and SQLite app that splits uploads into Discord-sized chunks and reassembles them via REST APIs.
+          </p>
+        </li>
+
+        <li class="is-nsfw">
+          <span class="post-meta">Dec 2025</span>
+          <span class="nsfw-badge">nsfw</span>
+          <h3>
+            <a class="post-link" href="https://github.com/WebForks/sadpanda_archivist" target="_blank" rel="noreferrer">
+              sadpanda_archivist: automated archive mirror &amp; ComicInfo.xml builder
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Dockerized Python 3.12 + SQLite tool that syncs English-language archives from panda.chaika.moe on a daily schedule, deduplicates entries, and outputs .cbz/.cbr bundles with metadata.
+          </p>
+        </li>
+
+        <li class="is-nsfw">
+          <span class="post-meta">Apr 2024</span>
+          <span class="nsfw-badge">nsfw</span>
+          <h3>
+            <a class="post-link" href="https://github.com/WebForks/fakku-downloader-master" target="_blank" rel="noreferrer">
+              fakku-downloader-master: headless browser archive script (fork)
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Python + Selenium automation fork for saving encrypted canvas-rendered reader pages into local archives.
+          </p>
+        </li>
+
+        <li class="is-nsfw">
+          <span class="post-meta">Apr 2024</span>
+          <span class="nsfw-badge">nsfw</span>
+          <h3>
+            <a class="post-link" href="https://github.com/WebForks/ksk-ripping-guide" target="_blank" rel="noreferrer">
+              ksk-ripping-guide: naming conventions &amp; archival notes
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Reference documentation covering standardized archive naming conventions, image padding rules, and collection organization.
+          </p>
+        </li>
+
+        <li class="is-nsfw">
+          <span class="post-meta">Oct 2023</span>
+          <span class="nsfw-badge">nsfw</span>
+          <h3>
+            <a class="post-link" href="https://github.com/WebForks/Irodori-Comics-ripper" target="_blank" rel="noreferrer">
+              Irodori-Comics-ripper: PDF image extraction &amp; optimization script
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Shell script using poppler-utils (pdfimages) and pingo to extract, optimize, and package images from purchased comic PDFs.
+          </p>
+        </li>
+
+        <li class="is-nsfw">
+          <span class="post-meta">Oct 2023</span>
+          <span class="nsfw-badge">nsfw</span>
+          <h3>
+            <a class="post-link" href="https://github.com/WebForks/jewcob-downloader" target="_blank" rel="noreferrer">
+              jewcob-downloader: legacy downloader fork (archived)
+            </a>
+          </h3>
+          <p class="post-excerpt">
+            Older Python fork of fakku-downloader with notes on unattended batch execution and metadata flags.
+          </p>
+        </li>
+      </ul>
+    </div>
   </main>
 
-  <footer class="contact-footer">
-    <div class="section-shell footer-content">
-      <span class="footer-text">Ethan Liu</span>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/ethan-liu-/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.4a1.56 1.56 0 0 1 0 3.1Zm1.3 2.16H5.64V19h2.6v-8.34Zm4.14 0H9.8V19h2.58v-4.39c0-2.45 3.17-2.65 3.17 0V19h2.6v-5.28c0-4.11-4.7-3.96-5.77-1.94v-1.12Z" />
-          </svg>
-        </a>
-        <a href="https://github.com/WebForks/" target="_blank" rel="noreferrer" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 .7a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.7-2.7-.3-5.6-1.4-5.6-6.1 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.6 11.6 0 0 1 6.2 0c2.4-1.5 3.4-1.2 3.4-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.8-5.6 6.1.4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .7Z" />
-          </svg>
-        </a>
-        <a href="mailto:eliuusa@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13Zm2.1.5L12 11.1 18.9 6H5.1Zm13.4 1.3-5.7 4.2a1.4 1.4 0 0 1-1.6 0L5.5 7.3v11.2c0 .3.2.5.5.5h12c.3 0 .5-.2.5-.5V7.3Z" />
-          </svg>
-        </a>
+  <footer class="site-footer">
+    <div class="wrapper footer-grid">
+      <div>
+        <ul class="footer-list">
+          <li><a href="mailto:eliuusa@gmail.com">eliuusa@gmail.com</a></li>
+          <li><a href="https://github.com/WebForks" target="_blank" rel="noreferrer"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.7-2.7-.3-5.6-1.4-5.6-6.1 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.6 11.6 0 0 1 6.2 0c2.4-1.5 3.4-1.2 3.4-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.8-5.6 6.1.4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .7Z"/></svg><span>WebForks</span></a></li>
+          <li><a href="https://www.linkedin.com/in/ethan-liu-/" target="_blank" rel="noreferrer"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.4a1.56 1.56 0 0 1 0 3.1Zm1.3 2.16H5.64V19h2.6v-8.34Zm4.14 0H9.8V19h2.58v-4.39c0-2.45 3.17-2.65 3.17 0V19h2.6v-5.28c0-4.11-4.7-3.96-5.77-1.94v-1.12Z"/></svg><span>ethan-liu-</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Resumes</p>
+        <ul class="footer-list">
+          <li><a href="assets/files/SoftwareEngineering_EthanLiu_Resume.pdf" target="_blank" rel="noreferrer">Software Engineering</a></li>
+          <li><a href="assets/files/DataScience_EthanLiu_Resume.pdf" target="_blank" rel="noreferrer">Data Science</a></li>
+        </ul>
       </div>
     </div>
   </footer>
-
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 
 </html>
