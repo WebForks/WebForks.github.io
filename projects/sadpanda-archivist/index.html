@@ -52,49 +52,11 @@
 
       <article class="post">
         <header class="post-header">
-          <h1 class="post-title">sadpanda_archivist: automated archive mirror &amp; ComicInfo.xml builder</h1>
+          <h1 class="post-title" data-project-title></h1>
           <p class="post-meta">Dec 2025 · <span class="nsfw-badge">nsfw</span> · Python 3.12 · SQLite · Docker · <a href="https://github.com/WebForks/sadpanda_archivist" target="_blank" rel="noreferrer">GitHub repository</a></p>
         </header>
 
-        <div class="post-content">
-          <p>
-            <strong>sadpanda_archivist</strong> is a Dockerized Python 3.12 service that mirrors English-language
-            archives from <code>panda.chaika.moe</code> into a local comic library. It tracks every seen archive in
-            SQLite, skips repeats, renames downloads to <code>.cbz</code>/<code>.cbr</code>, and writes a matching
-            <code>ComicInfo.xml</code> so comic readers pick up titles, tags, page counts, and publication dates
-            automatically.
-          </p>
-
-          <h2>How it works</h2>
-          <ol>
-            <li><strong>Sync.</strong> Fetches paginated JSON results from the site's search endpoint and upserts archive metadata into SQLite.</li>
-            <li><strong>Deduplicate.</strong> Skips entries already marked downloaded or already present on disk.</li>
-            <li><strong>Package.</strong> Stores each archive as <code>&lt;DATA_DIR&gt;/&lt;group?&gt;/&lt;id&gt;/&lt;title&gt;.cbz</code> (or <code>.cbr</code>) next to a generated <code>ComicInfo.xml</code>.</li>
-            <li><strong>Schedule.</strong> Runs once on container start, then daily at the configured time in the <code>America/Los_Angeles</code> timezone.</li>
-          </ol>
-
-          <h2>ComicInfo.xml mapping</h2>
-          <ul>
-            <li><code>Title</code> ← archive title; <code>LocalizedSeries</code> / <code>AlternateSeries</code> ← Japanese title.</li>
-            <li><code>Tags</code> ← comma-joined tag list; <code>Web</code> ← source URL; <code>PageCount</code> ← file count.</li>
-            <li><code>Year</code> / <code>Month</code> / <code>Day</code> ← publication date; front cover linked from <code>thumbnail</code>.</li>
-            <li>Defaults: <code>LanguageISO="en"</code>, <code>Format="Digital"</code>, <code>Manga="YesAndRightToLeft"</code>, <code>AgeRating="Adults Only 18+"</code>.</li>
-          </ul>
-
-          <h2>Run it</h2>
-          <pre><code>docker compose up -d
-docker compose logs -f sadpanda_archivist</code></pre>
-          <p>
-            Configure <code>DATA_DIR</code>, <code>DB_PATH</code>, <code>SCHEDULE_TIME</code>,
-            <code>SCHEDULE_TZ</code>, <code>LOG_LEVEL</code>, and optional <code>LIBRARY_SPLIT</code> to group
-            archives into numbered subfolders in download order.
-          </p>
-
-          <p>
-            Source code:
-            <a href="https://github.com/WebForks/sadpanda_archivist" target="_blank" rel="noreferrer">github.com/WebForks/sadpanda_archivist</a>.
-          </p>
-        </div>
+        <div class="post-content" data-project-content="content.md"><noscript><p>Enable JavaScript to view this write-up.</p></noscript></div>
       </article>
     </div>
   </main>
@@ -118,6 +80,8 @@ docker compose logs -f sadpanda_archivist</code></pre>
     </div>
   </footer>
 
+  <script src="../../assets/js/marked.min.js"></script>
+  <script src="../../assets/js/project.js"></script>
   <script src="../../assets/js/site.js"></script>
 </body>
 

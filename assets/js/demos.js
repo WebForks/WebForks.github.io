@@ -376,7 +376,18 @@
     send();
   }
 
-  initListener();
-  initNetworth();
-  initCodexWrapper();
+  function initDemos() {
+    initListener();
+    initNetworth();
+    initCodexWrapper();
+  }
+
+  // Project bodies are rendered from content.md asynchronously; wait for them.
+  if (document.querySelector("[data-project-content]")) {
+    document.addEventListener("project:content-ready", initDemos);
+  } else if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDemos);
+  } else {
+    initDemos();
+  }
 })();

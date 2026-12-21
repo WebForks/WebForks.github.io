@@ -52,40 +52,11 @@
 
       <article class="post">
         <header class="post-header">
-          <h1 class="post-title">jewcob-downloader: legacy downloader fork (archived)</h1>
+          <h1 class="post-title" data-project-title></h1>
           <p class="post-meta">Oct 2023 · <span class="nsfw-badge">nsfw</span> · Python · Selenium · <a href="https://github.com/WebForks/jewcob-downloader" target="_blank" rel="noreferrer">GitHub repository</a></p>
         </header>
 
-        <div class="post-content">
-          <p>
-            <strong>jewcob-downloader</strong> is an older fork of the fakku-downloader lineage for saving manga from
-            fakku.net, kept for reference. It focuses on unattended batch execution: the README reports a test run of
-            7,595 URLs and a 24/7 loop on a Debian VPS running without bans or throttling on default timeouts.
-          </p>
-
-          <h2>How it works</h2>
-          <p>
-            The fakku.net reader sends scrambled JPEG/PNG images and unscrambles them in JavaScript onto a canvas
-            while overriding browser methods that would otherwise allow saving the pixels. The downloader uses
-            browser automation to capture the rendered canvas—via element screenshots or
-            <code>canvas.toDataURL</code>, both of which produce RGBA32 PNG output. When a scrambled JPEG's
-            dimensions are multiples of 8, <code>jpegtran</code> can produce a lossless unscrambled image; otherwise
-            the PNG remains larger than the original JPEG.
-          </p>
-
-          <h2>Unattended runs</h2>
-          <pre><code>while :; do python3 main.py --nozip --basic_metadata --DEBUG; sleep 100; done</code></pre>
-
-          <p>
-            Superseded by <a href="../fakku-downloader-master/">fakku-downloader-master</a> per the
-            <a href="../ksk-ripping-guide/">ksk-ripping-guide</a> notes.
-          </p>
-
-          <p>
-            Source code:
-            <a href="https://github.com/WebForks/jewcob-downloader" target="_blank" rel="noreferrer">github.com/WebForks/jewcob-downloader</a>.
-          </p>
-        </div>
+        <div class="post-content" data-project-content="content.md"><noscript><p>Enable JavaScript to view this write-up.</p></noscript></div>
       </article>
     </div>
   </main>
@@ -109,6 +80,8 @@
     </div>
   </footer>
 
+  <script src="../../assets/js/marked.min.js"></script>
+  <script src="../../assets/js/project.js"></script>
   <script src="../../assets/js/site.js"></script>
 </body>
 

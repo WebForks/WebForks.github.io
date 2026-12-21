@@ -52,45 +52,11 @@
 
       <article class="post">
         <header class="post-header">
-          <h1 class="post-title">ksk-ripping-guide: naming conventions &amp; archival notes</h1>
+          <h1 class="post-title" data-project-title></h1>
           <p class="post-meta">Apr 2024 · <span class="nsfw-badge">nsfw</span> · Documentation · Markdown · <a href="https://github.com/WebForks/ksk-ripping-guide" target="_blank" rel="noreferrer">GitHub repository</a></p>
         </header>
 
-        <div class="post-content">
-          <p>
-            <strong>ksk-ripping-guide</strong> is a living set of notes on ripping, renaming, and organizing
-            purchased doujinshi so archives and page files sort consistently in comic readers. It covers naming
-            conventions, image padding rules, and tool-by-tool workflows for FAKKU, Irodori Comics, and older
-            downloaders.
-          </p>
-
-          <h2>Archive naming</h2>
-          <ul>
-            <li><code>[Artist] Title (xHeight) [Publisher]</code> — base convention.</li>
-            <li><code>[Artist 1 &amp; Artist 2] Title (xHeight) [Publisher] {{Self-Tag}}</code> — multiple artists.</li>
-            <li><code>[Circle (Artist 1 &amp; Artist 2)] Title (xHeight) [Publisher] {{Self-Tag}}</code> — circle releases.</li>
-            <li>Use <code>Various</code> in place of artist names when there are more than two artists.</li>
-          </ul>
-
-          <h2>Page naming</h2>
-          <ul>
-            <li>Pad page numbers to three digits: <code>001.png</code>, <code>002.png</code>, and so on.</li>
-            <li>When prefixing with the archive name: <code>[Artist] Title (x123) [Publisher] - 001.png</code>.</li>
-            <li>Never add self-tags to individual page filenames.</li>
-          </ul>
-
-          <h2>Workflow notes</h2>
-          <ul>
-            <li><strong>FAKKU:</strong> download the highest-quality ZIP directly rather than extracting the PDF, and leave the archive untouched—avoid repackaging, renaming, or re-optimizing files.</li>
-            <li><strong>Irodori Comics:</strong> extract images from purchased PDFs with <code>pdfimages</code> and optimize with <code>pingo</code>; see <a href="../irodori-comics-ripper/">Irodori-Comics-ripper</a>.</li>
-            <li><strong>Unlimited / older downloaders:</strong> notes cover running <a href="../jewcob-downloader/">jewcob-downloader</a> in the background and restoring <code>modTime</code> metadata.</li>
-          </ul>
-
-          <p>
-            Full guide:
-            <a href="https://github.com/WebForks/ksk-ripping-guide" target="_blank" rel="noreferrer">github.com/WebForks/ksk-ripping-guide</a>.
-          </p>
-        </div>
+        <div class="post-content" data-project-content="content.md"><noscript><p>Enable JavaScript to view this write-up.</p></noscript></div>
       </article>
     </div>
   </main>
@@ -114,6 +80,8 @@
     </div>
   </footer>
 
+  <script src="../../assets/js/marked.min.js"></script>
+  <script src="../../assets/js/project.js"></script>
   <script src="../../assets/js/site.js"></script>
 </body>
 

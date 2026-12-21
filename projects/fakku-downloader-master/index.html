@@ -52,40 +52,11 @@
 
       <article class="post">
         <header class="post-header">
-          <h1 class="post-title">fakku-downloader-master: headless browser archive script (fork)</h1>
+          <h1 class="post-title" data-project-title></h1>
           <p class="post-meta">Apr 2024 · <span class="nsfw-badge">nsfw</span> · Python · Selenium · ChromeDriver · <a href="https://github.com/WebForks/fakku-downloader-master" target="_blank" rel="noreferrer">GitHub repository</a></p>
         </header>
 
-        <div class="post-content">
-          <p>
-            <strong>fakku-downloader-master</strong> is a fork of
-            <a href="https://github.com/Witness-senpai/fakku-downloader" target="_blank" rel="noreferrer">Witness-senpai/fakku-downloader</a>
-            that archives manga from fakku.net. The reader decrypts and paints pages client-side on an HTML canvas
-            while blocking direct canvas extraction, so the script drives a headless browser and captures each
-            rendered page as a PNG screenshot.
-          </p>
-
-          <h2>Setup</h2>
-          <ol>
-            <li>Clone the repository and download a ChromeDriver matching your Chrome version; rename it to <code>chromedriver.exe</code> in the repository root.</li>
-            <li>Create <code>urls.txt</code> with one reader URL per line.</li>
-            <li>Install dependencies: <code>pip install -r requirements.txt</code> and <code>pip install urllib3==1.26.16</code>.</li>
-            <li>Run <code>python main.py -w=20</code>.</li>
-          </ol>
-
-          <h2>Options</h2>
-          <ul>
-            <li><code>-w</code> — wait time between page loads; raise it if captured pages are blank or low quality.</li>
-            <li><code>-t</code> — timeout for loading the first page.</li>
-            <li><code>-l</code> / <code>-p</code> — fakku.net login and password.</li>
-          </ul>
-          <p>Run <code>python main.py --help</code> for every available flag.</p>
-
-          <p>
-            Source code:
-            <a href="https://github.com/WebForks/fakku-downloader-master" target="_blank" rel="noreferrer">github.com/WebForks/fakku-downloader-master</a>.
-          </p>
-        </div>
+        <div class="post-content" data-project-content="content.md"><noscript><p>Enable JavaScript to view this write-up.</p></noscript></div>
       </article>
     </div>
   </main>
@@ -109,6 +80,8 @@
     </div>
   </footer>
 
+  <script src="../../assets/js/marked.min.js"></script>
+  <script src="../../assets/js/project.js"></script>
   <script src="../../assets/js/site.js"></script>
 </body>
 

@@ -52,73 +52,11 @@
 
       <article class="post">
         <header class="post-header">
-          <h1 class="post-title">the-listener: finding where audio was recorded from aircraft Doppler curves</h1>
+          <h1 class="post-title" data-project-title></h1>
           <p class="post-meta">Nov 2026 · Python 3.12 · FFmpeg · ADS-B · <a href="https://github.com/WebForks/the-listener" target="_blank" rel="noreferrer">GitHub repository</a></p>
         </header>
 
-        <div class="post-content">
-          <p>
-            Faint aircraft flyovers leave falling-pitch Doppler curves in almost any outdoor or indoor recording, even
-            when you don't consciously hear a plane. <strong>the-listener</strong> is an experimental Python tool that
-            detects those curves in a high-resolution spectrogram and matches their shape and relative timing against
-            historical 3D flight tracks to rank candidate recording locations.
-          </p>
-
-          <div class="demo-box">
-            <div class="demo-box-header">
-              <span class="demo-box-title">Interactive Doppler &amp; ADS-B Grid Simulator</span>
-              <span class="demo-box-sub">f(t) = f₀ · c / (c + vᵣ(t))</span>
-            </div>
-
-            <div class="demo-canvas-grid">
-              <div class="demo-canvas-wrap">
-                <canvas id="listener-spec" aria-label="Simulated Doppler spectrogram"></canvas>
-              </div>
-              <div class="demo-canvas-wrap">
-                <canvas id="listener-map" aria-label="ADS-B geolocation probability grid"></canvas>
-              </div>
-            </div>
-
-            <div class="demo-stats">
-              <div class="demo-stat"><span>Top Hypothesis</span><strong id="listener-coords">33.7720° N, 118.1850° W</strong></div>
-              <div class="demo-stat"><span>Match Confidence</span><strong id="listener-score">96.2% (2 tracks)</strong></div>
-              <div class="demo-stat"><span>Heard CPA</span><strong id="listener-cpa">14.2s &amp; 29.6s</strong></div>
-            </div>
-
-            <div class="demo-controls">
-              <div class="demo-control-row">
-                <div class="demo-field">
-                  <label for="listener-speed">Airspeed <strong id="listener-speed-val">72 m/s</strong></label>
-                  <input id="listener-speed" type="range" min="45" max="185" value="72" step="1">
-                </div>
-                <div class="demo-field">
-                  <label for="listener-dist">Slant distance <strong id="listener-dist-val">650 m</strong></label>
-                  <input id="listener-dist" type="range" min="200" max="1800" value="650" step="25">
-                </div>
-                <div class="demo-field">
-                  <label for="listener-freq">Source pitch <strong id="listener-freq-val">118 Hz</strong></label>
-                  <input id="listener-freq" type="range" min="75" max="175" value="118" step="1">
-                </div>
-              </div>
-
-              <div class="demo-btn-row">
-                <button type="button" id="listener-dual-btn" class="demo-btn is-active">2 Flyovers</button>
-                <button type="button" id="listener-match-btn" class="demo-btn">Re-Run ADS-B Match</button>
-                <button type="button" id="listener-audio-btn" class="demo-btn">Hear Doppler Sweep</button>
-              </div>
-            </div>
-          </div>
-
-          <h2>How it works</h2>
-          <ol>
-            <li><strong>Detect.</strong> A 0.5 Hz-bin spectrogram is cleaned of background noise and steady tones like 60 Hz mains hum, then scanned with Doppler templates for falling-pitch flyover curves.</li>
-            <li><strong>Fit.</strong> Each candidate is fitted with a constant-velocity Doppler model to estimate source pitch, airspeed, closest slant distance, and the moment of closest approach (CPA) as heard.</li>
-            <li><strong>Anchor and filter.</strong> Across up to 25,000 ground points (~30×30 km at 200 m spacing), historical flights from <code>adsb.aero</code> and elevation from <code>Open Topo Data</code> are checked for matching heard CPAs—locking multiple flyovers to one shared recording start time.</li>
-            <li><strong>Score.</strong> Each surviving hypothesis models the exact Doppler curve using the aircraft's emission-time 3D position and measures how brightly that curve lies on the spectrogram.</li>
-          </ol>
-
-          <p>Source code and synthetic demo instructions: <a href="https://github.com/WebForks/the-listener" target="_blank" rel="noreferrer">github.com/WebForks/the-listener</a>.</p>
-        </div>
+        <div class="post-content" data-project-content="content.md"><noscript><p>Enable JavaScript to view this write-up.</p></noscript></div>
       </article>
     </div>
   </main>
@@ -142,7 +80,9 @@
     </div>
   </footer>
 
+  <script src="../../assets/js/marked.min.js"></script>
   <script src="../../assets/js/demos.js"></script>
+  <script src="../../assets/js/project.js"></script>
   <script src="../../assets/js/site.js"></script>
 </body>
 

@@ -52,49 +52,11 @@
 
       <article class="post">
         <header class="post-header">
-          <h1 class="post-title">codex-openai-wrapper: OpenAI &amp; Anthropic API bridge in Rust</h1>
+          <h1 class="post-title" data-project-title></h1>
           <p class="post-meta">Jun 2026 · Rust · OpenAI / Anthropic SDKs · <a href="https://github.com/WebForks/codex-openai-wrapper" target="_blank" rel="noreferrer">GitHub repository</a></p>
         </header>
 
-        <div class="post-content">
-          <p>
-            A local Rust HTTP wrapper that puts standard OpenAI (<code>/v1/chat/completions</code>) and Anthropic
-            (<code>/v1/messages</code>) endpoints in front of the Codex CLI so existing SDKs and tools can talk to it
-            without custom glue code.
-          </p>
-
-          <div class="demo-box">
-            <div class="demo-box-header">
-              <span class="demo-box-title">Simulated Endpoint Wire Inspector</span>
-              <span class="demo-box-sub">codex exec --json / codex app-server</span>
-            </div>
-
-            <div class="demo-controls" style="margin-bottom:12px;">
-              <div class="demo-input-row">
-                <select id="cx-endpoint" class="demo-select" aria-label="Protocol">
-                  <option value="openai">OpenAI · POST /v1/chat/completions</option>
-                  <option value="anthropic">Anthropic · POST /v1/messages</option>
-                </select>
-                <select id="cx-mode" class="demo-select" aria-label="Backend mode">
-                  <option value="stream">Streaming SSE (codex app-server)</option>
-                  <option value="json">Non-Streaming JSON (codex exec --json)</option>
-                </select>
-                <button type="button" id="cx-send-btn" class="demo-btn demo-btn-primary">Send</button>
-              </div>
-            </div>
-
-            <pre id="cx-terminal" class="demo-terminal"></pre>
-          </div>
-
-          <h2>Architecture notes</h2>
-          <ul>
-            <li>Text-only non-streaming turns run via <code>codex exec --json</code> with structured usage extraction.</li>
-            <li>Streaming SSE, live model discovery (<code>/v1/models</code>), auth diagnostics, and image-bearing requests route through <code>codex app-server</code>.</li>
-            <li>Supports wrapper-managed session continuity (<code>/v1/sessions</code>), OpenAI <code>response_format</code> output schema enforcement, configurable rate limiting, and a built-in browser API explorer at <code>GET /</code>.</li>
-          </ul>
-
-          <p>Source code: <a href="https://github.com/WebForks/codex-openai-wrapper" target="_blank" rel="noreferrer">github.com/WebForks/codex-openai-wrapper</a>.</p>
-        </div>
+        <div class="post-content" data-project-content="content.md"><noscript><p>Enable JavaScript to view this write-up.</p></noscript></div>
       </article>
     </div>
   </main>
@@ -118,7 +80,9 @@
     </div>
   </footer>
 
+  <script src="../../assets/js/marked.min.js"></script>
   <script src="../../assets/js/demos.js"></script>
+  <script src="../../assets/js/project.js"></script>
   <script src="../../assets/js/site.js"></script>
 </body>
 

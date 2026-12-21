@@ -52,37 +52,11 @@
 
       <article class="post">
         <header class="post-header">
-          <h1 class="post-title">Irodori-Comics-ripper: PDF image extraction &amp; optimization script</h1>
+          <h1 class="post-title" data-project-title></h1>
           <p class="post-meta">Oct 2023 · <span class="nsfw-badge">nsfw</span> · Bash · poppler-utils · pingo · <a href="https://github.com/WebForks/Irodori-Comics-ripper" target="_blank" rel="noreferrer">GitHub repository</a></p>
         </header>
 
-        <div class="post-content">
-          <p>
-            <strong>Irodori-Comics-ripper</strong> is a small Bash workflow for turning purchased Irodori Comics
-            PDFs into clean image archives. It runs <code>pdfimages</code> from poppler-utils to pull the embedded
-            page images, optimizes them with <code>pingo</code>, and zips the results.
-          </p>
-
-          <h2>Requirements</h2>
-          <ul>
-            <li>Linux or WSL (poppler-utils is not available natively on Windows).</li>
-            <li><code>poppler-utils</code> and <code>zip</code> installed, plus the <code>pingo</code> binary placed beside the script.</li>
-          </ul>
-          <pre><code>sudo apt-get install poppler-utils zip
-bash rip.sh</code></pre>
-
-          <h2>Restoring modTime</h2>
-          <p>
-            To keep original upload timestamps, copy the <code>Last-Modified</code> response header for the PDF and
-            apply it to the file before running the script:
-          </p>
-          <pre><code>touch -a -m -d "Wed, 03 May 2023 00:00:00 +0000" target_file</code></pre>
-
-          <p>
-            Source code:
-            <a href="https://github.com/WebForks/Irodori-Comics-ripper" target="_blank" rel="noreferrer">github.com/WebForks/Irodori-Comics-ripper</a>.
-          </p>
-        </div>
+        <div class="post-content" data-project-content="content.md"><noscript><p>Enable JavaScript to view this write-up.</p></noscript></div>
       </article>
     </div>
   </main>
@@ -106,6 +80,8 @@ bash rip.sh</code></pre>
     </div>
   </footer>
 
+  <script src="../../assets/js/marked.min.js"></script>
+  <script src="../../assets/js/project.js"></script>
   <script src="../../assets/js/site.js"></script>
 </body>
 
