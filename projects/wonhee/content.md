@@ -1,6 +1,11 @@
 # Wonhee: paired face & hair swap dataset for LoRA training
 
-**Wonhee** is a paired image-edit dataset and trained adapter for swapping a subject's face and hair to match Wonhee while preserving pose, expression, lighting, glasses, headwear, clothing, and background. It was built as an end-to-end pipeline: collect and clean source photos, generate matched control images locally, label every batch, package the pairs on Hugging Face, and train a masked adapter on Qwen-Image 2.1.
+**Wonhee** is a paired image-edit dataset and trained LoRA for swapping a subject's face and hair to match [Illit member Wonhee](https://en.wikipedia.org/wiki/Wonhee) while preserving pose, expression, lighting, glasses, headwear, clothing, and background. It was built as an end-to-end pipeline: scrape and filter candidate images, generate synthetic controls, label each batch, package the pairs on Hugging Face, and train a masked adapter on Qwen-Image 2.1.
+
+<figure class="figure-portrait">
+<img src="wonhee-reference.webp" alt="Wonhee, member of the South Korean girl group ILLIT">
+<figcaption><a href="https://en.wikipedia.org/wiki/Wonhee" target="_blank" rel="noreferrer">Wonhee</a> of ILLIT &mdash; the identity the adapter is trained to edit toward.</figcaption>
+</figure>
 
 ## Building the dataset
 
@@ -30,5 +35,29 @@ The dataset was used to train a masked **LoKr** adapter with `ai-toolkit` on **Q
 ## Output and results
 
 The trained adapter transfers Wonhee's face and hair while keeping the original pose, expression, lighting, and background intact. The dataset and pipeline can be reused for other identities. Trained adapter weights and sample comparisons are planned for release on Hugging Face.
+
+The examples below show held-out inputs and the adapter's outputs. In each pair, pose, expression, lighting, clothing, and background are preserved while the face and hair are replaced.
+
+<div class="figure-row">
+<figure>
+<img src="input-1.jpg" alt="Input portrait before the Wonhee face and hair swap">
+<figcaption>Example 1 &mdash; Input</figcaption>
+</figure>
+<figure>
+<img src="output-1.png" alt="Output portrait after applying Wonhee's face and hair">
+<figcaption>Example 1 &mdash; Output</figcaption>
+</figure>
+</div>
+
+<div class="figure-row">
+<figure>
+<img src="input-2.jpg" alt="Second input portrait before the Wonhee face and hair swap">
+<figcaption>Example 2 &mdash; Input</figcaption>
+</figure>
+<figure>
+<img src="output-2.png" alt="Second output portrait after applying Wonhee's face and hair">
+<figcaption>Example 2 &mdash; Output</figcaption>
+</figure>
+</div>
 
 Files and updates: [huggingface.co/datasets/WebForks/Wonhee](https://huggingface.co/datasets/WebForks/Wonhee).
