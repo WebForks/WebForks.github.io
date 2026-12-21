@@ -1,6 +1,8 @@
-# Wonhee: paired face & hair swap dataset for LoRA training
+# Faceswap LoRA — Wonhee
 
-**Wonhee** is a paired image-edit dataset and trained LoRA for swapping a subject's face and hair to match [Illit member Wonhee](https://en.wikipedia.org/wiki/Wonhee) while preserving pose, expression, lighting, glasses, headwear, clothing, and background. It was built as an end-to-end pipeline: scrape and filter candidate images, generate synthetic controls, label each batch, package the pairs on Hugging Face, and train a masked adapter on Qwen-Image 2.1.
+Files and updates: [huggingface.co/datasets/WebForks/Wonhee](https://huggingface.co/datasets/WebForks/Wonhee).
+
+**Faceswap LoRA — Wonhee** is a paired image-edit dataset and trained LoRA adapter for swapping a subject's face and hair to match [Illit member Wonhee](https://en.wikipedia.org/wiki/Wonhee) while preserving pose, expression, lighting, glasses, headwear, clothing, and background. It was built as an end-to-end pipeline: scrape and filter candidate images, generate synthetic controls, label each batch, package the pairs on Hugging Face, and train a masked adapter on Qwen-Image 2.1.
 
 <figure class="figure-portrait">
 <img src="wonhee-reference.webp" alt="Wonhee, member of the South Korean girl group ILLIT">
@@ -59,5 +61,3 @@ The examples below show held-out inputs and the adapter's outputs. In each pair,
 <figcaption>Example 2 &mdash; Output</figcaption>
 </figure>
 </div>
-
-Files and updates: [huggingface.co/datasets/WebForks/Wonhee](https://huggingface.co/datasets/WebForks/Wonhee).
