@@ -632,104 +632,9 @@ hr {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.demo-canvas-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.demo-canvas-wrap {
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-  background: #0d1117;
-  height: 250px;
-}
-
-.demo-canvas-wrap canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.demo-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.demo-stat {
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface-card);
-  font-size: 12.5px;
-}
-
-.demo-stat span {
-  display: block;
-  color: var(--meta);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.demo-stat strong {
-  display: block;
-  margin-top: 2px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
-  color: var(--text);
-}
-
 .demo-controls {
   display: grid;
   gap: 12px;
-}
-
-.demo-control-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.demo-field label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12.5px;
-  color: var(--text-soft);
-  margin-bottom: 4px;
-}
-
-.demo-field label strong {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  color: var(--link);
-  font-weight: 600;
-}
-
-.demo-field input[type="range"] {
-  width: 100%;
-  accent-color: var(--link);
-  cursor: pointer;
-}
-
-.demo-input-row {
-  display: flex;
-  gap: 8px;
-}
-
-.demo-input,
-.demo-select {
-  flex: 1;
-  padding: 7px 10px;
-  border: 1px solid var(--border-input);
-  border-radius: 4px;
-  background: var(--surface-card);
-  font: inherit;
-  font-size: 14px;
-  color: var(--text);
 }
 
 .demo-btn-row {
@@ -755,18 +660,6 @@ hr {
 }
 
 .demo-btn.is-active,
-.demo-btn-primary {
-  background: #2a7ae2;
-  border-color: #2a7ae2;
-  color: #fff;
-}
-
-.demo-btn-primary:hover {
-  background: #1f64bf;
-  border-color: #1f64bf;
-  color: #fff;
-}
-
 /* Networth Android Widget */
 .nw-stage {
   display: flex;
@@ -943,26 +836,6 @@ hr {
 }
 
 /* Terminal */
-.demo-terminal {
-  margin: 0;
-  padding: 12px 14px;
-  min-height: 170px;
-  max-height: 260px;
-  overflow-y: auto;
-  border-radius: 4px;
-  background: #0d1117;
-  color: #d0d7de;
-  border: 1px solid #22272e;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12.5px;
-  line-height: 1.55;
-  white-space: pre-wrap;
-}
-
-.log-ok { color: #56d364; }
-.log-accent { color: #ff8e79; }
-.log-info { color: #79c0ff; }
-.log-dim { color: #8b949e; }
 
 /* Footer (clean 2-column layout) */
 .site-footer {
@@ -1014,15 +887,8 @@ hr {
 }
 
 @media screen and (max-width: 720px) {
-  .demo-canvas-grid,
-  .demo-control-row,
-  .demo-stats,
   .acct-list,
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-
-  .demo-input-row {
-    flex-direction: column;
   }
 }
