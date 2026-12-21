@@ -456,6 +456,11 @@ hr {
   color: var(--meta);
 }
 
+.post-meta .nsfw-badge {
+  margin-left: 0;
+  margin-right: 2px;
+}
+
 .demo-badge {
   display: inline-block;
   margin-left: 8px;
