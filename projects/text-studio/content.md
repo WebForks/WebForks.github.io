@@ -1,11 +1,14 @@
 # Text Studio: self-hosted, local-first AI writing workspace
 
-**Text Studio** is a self-hosted, local-first AI writing workspace for interactive fiction, long-form stories, and text adventures. Built with Next.js, TipTap/ProseMirror, and SQLite, it keeps every story, history branch, lorebook, preset, and setting in a single local database—no cloud account required.
+**Text Studio** is a self-hosted, local-first AI writing workspace for interactive fiction, long-form stories, and text adventures. Started in October 2026 as a solo project, it is built with Next.js, TipTap/ProseMirror, and SQLite and keeps every story, history branch, lorebook, preset, and setting in a single local database—no cloud account required.
 
-- **Local by default:** one SQLite file is the entire backend. Nothing leaves the machine unless you connect a remote model provider.
-- **Built for long-form fiction:** Storyteller and Text Adventure modes, branching history, a version tree, and lossless step-based history compaction.
-- **Bring your own model:** llama.cpp, vLLM, OpenRouter, NanoGPT, Refuseless, or the built-in offline Demo mode.
-- **Installable PWA:** generation continues on the server through dropped mobile connections and reattaches when the client returns.
+Built for writers who want richer local fiction tooling, it centers on three engineering ideas:
+
+- **Prompt-cache-friendly context prefix:** context assembly keeps the prompt prefix stable between sends so llama.cpp and vLLM can reuse the KV cache across turns.
+- **Lossless history compaction:** a branching version tree with step-based compaction keeps long stories within the context window without losing narrative history.
+- **Lorebook condition engine:** keyword, regex, compound, and cascade activation with advanced conditions and `logit_bias` phrase bias groups.
+
+Around those core pieces, it pairs bring-your-own-model flexibility across local and remote backends with a disconnect-resilient installable PWA and a single-file SQLite workspace.
 
 ## Writing modes & rich editor
 
@@ -66,22 +69,7 @@ Open `http://127.0.0.1:3000`.
 
 ### LAN, reverse proxy, or Tailscale access
 
-By default, Compose binds only to `127.0.0.1:3001`, and the proxy rejects non-loopback `Host` headers. To allow additional hostnames or IPs, list them (comma-separated, no scheme) in `.env`:
-
-```bash
-TEXTSTUDIO_ALLOWED_HOSTS=192.0.2.10,studio.example.com
-```
-
-To bind a LAN interface directly, create a local (gitignored) `compose.override.yaml`:
-
-```yaml
-services:
-  text-studio:
-    ports:
-      - "192.0.2.10:3001:3001"
-```
-
-Then restart with `docker compose up -d`. **Security note:** Text Studio is designed for single-user self-hosting and does not include built-in user authentication. If exposing it beyond localhost, put it behind an authenticating reverse proxy or private network such as Tailscale or a VPN.
+By default, Compose binds only to `127.0.0.1:3001` and rejects non-loopback `Host` headers; add trusted hostnames to `TEXTSTUDIO_ALLOWED_HOSTS` in `.env` for LAN, reverse-proxy, or Tailscale access. Text Studio is designed for single-user self-hosting with no built-in authentication, so expose it beyond localhost only behind an authenticating reverse proxy or private network.
 
 ## Optional GPU model switcher
 
@@ -121,4 +109,4 @@ npm run build       # Production Next.js build
 - **Disconnect-resilient generation:** streams are owned by the server, so switching tabs, locking a phone, or losing signal does not lose a reply.
 - **Local network hygiene:** host allowlisting and same-origin mutation checks protect single-user deployments without bolting on a full account system.
 
-Source code: [github.com/WebForks/novelai](https://github.com/WebForks/novelai).
+Source code: [github.com/WebForks/text-studio](https://github.com/WebForks/text-studio).
